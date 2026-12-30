@@ -157,7 +157,7 @@ namespace Aurora.Misc.Updater
                                               LaunchStatus state = Launch.Execute(Command, Parameters, 1, out retVal);
                                               if (state != LaunchStatus.SUCCESS && state != LaunchStatus.TIMEOUT)
                                               {
-                                                  OnInstallationError(this, Launch.LastError.Message);
+                                                  OnInstallationError(this, Launch.LastError?.Message ?? $"exit code {retVal}");
                                               }
                                               else
                                                   OnInstallationComplete(this);

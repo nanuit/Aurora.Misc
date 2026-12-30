@@ -4,7 +4,7 @@
 		<AssemblyName>Aurora.Misc</AssemblyName>
 		<RootNamespace>Aurora.Misc</RootNamespace>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-		<VersionPrefix>1.0.12</VersionPrefix>
+		<VersionPrefix>1.0.13</VersionPrefix>
 		<PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
 		<ImplicitUsings>disable</ImplicitUsings>
@@ -12,7 +12,8 @@
 		<Description>miscelaneous classes</Description>
 		<Copyright>Nanuit(c) 2022</Copyright>
 		<PackageIcon>nuget.png</PackageIcon>
-		<PackageReleaseNotes>Launch.Open opens a file with its assigned application</PackageReleaseNotes>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageReleaseNotes>Launch.Open opens a file with its assigned application, Launch.Execute reports a timeout, Update.Install reports a started installation, documentation in the README</PackageReleaseNotes>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<Nullable>enable</Nullable>
 		<LangVersion>latestmajor</LangVersion>
@@ -29,6 +30,7 @@
 		<WarningLevel>5</WarningLevel>
 	</PropertyGroup>
 	<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
 		<None Include="nuget.png">
 			<Pack>True</Pack>
 			<PackagePath>\</PackagePath>

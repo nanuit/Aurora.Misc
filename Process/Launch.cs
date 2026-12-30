@@ -42,8 +42,8 @@ namespace Aurora.Misc.Process
         /// </summary>
         /// <param name="command">Commandstring for the launch</param>
         /// <param name="parameter">configData to be passed to the launched command</param>
-        /// <param name="timeout">Timeout to wait for the commandexecution. if 0 wait indefinitly</param>
-        /// <param name="retVal">Returncode from the completed command</param>
+        /// <param name="timeout">milliseconds to wait for the end of the command, 0 waits without limit. The command is not ended after this time</param>
+        /// <param name="retVal">Returncode from the completed command, 0 after a timeout</param>
         /// <returns>Information about the launched command</returns>
         public static LaunchStatus Execute(string command, string parameter, int timeout, out int retVal)
         {
@@ -66,11 +66,9 @@ namespace Aurora.Misc.Process
                 else
                     kopierer.WaitForExit();
 
+                // the program keeps running, there is no exit code yet
                 if (!completed && !kopierer.HasExited)
-                {
-                    reply = LaunchStatus.TIMEOUT;
-                    //Kopierer.Kill();
-                }
+                    return (LaunchStatus.TIMEOUT);
 
                 retVal = kopierer.ExitCode;
                 if (retVal != 0)
