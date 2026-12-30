@@ -15,6 +15,17 @@ namespace Aurora.Misc.Process
         public static Exception LastError;
 
         /// <summary>
+        /// Open a file, directory or address with the application the system has assigned to it, without waiting for it
+        /// </summary>
+        /// <param name="path">file, directory or address to open</param>
+        /// <param name="workingDirectory">directory the application is started in, optional</param>
+        public static void Open(string path, string? workingDirectory = null)
+        {
+            ProcessStartInfo start = new ProcessStartInfo(path) { UseShellExecute = true, WorkingDirectory = workingDirectory ?? string.Empty };
+            using (System.Diagnostics.Process.Start(start)) { }
+        }
+
+        /// <summary>
         ///     Launch a command with the given parameters and wait for its execution to complete
         /// </summary>
         /// <param name="command">Commandstring for the launch</param>
